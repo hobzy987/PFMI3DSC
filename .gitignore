@@ -1,0 +1,25 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Working folders used by the code
+pdb_files/
+m8/
+tmpFolder/
+pkl/
+csv/
+fa/
+msa/
+results/
+tmp/
+
+# Run outputs written next to the scripts
+/*.html
+reu_complete_*.csv
+reu_complete_*.pkl
+*_loocv.csv
+MPIS.csv
+
+# External programs placed here by the user
+/foldseek/
+/clustalo

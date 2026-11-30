@@ -5,10 +5,8 @@ Created on Sat May 21 10:05:42 2022
 """
 
 # Library file
-from pandas import *
 import os
 import string
-import urllib.parse
 import urllib.request
 import pandas as pd
 import copy
@@ -18,23 +16,13 @@ from collections import Counter
 from itertools import chain
 from difflib import SequenceMatcher
 import Levenshtein
-import urllib.request
 import re
 from Bio import SeqIO
 from dash import Dash, html
 import dash_bio as dashbio
 from Bio import PDB
-from sklearn.metrics import *
-import alv
-import numpy as np
-from Bio import AlignIO
-import Bio.AlignIO
-import rich
-from rich_msa import RichAlignment
-from tempfile import gettempdir
 from urllib.request import urlopen
 import json
-import matplotlib.pyplot as plt
 import ast
 
 
@@ -919,6 +907,7 @@ hotspot_profile_edrn = pd.read_pickle("./pkl/edrn_input_hotspot%s.pkl" % short_f
 
 # view file in HTML (holds debug in code)
 # msa_viz('./msa/msa_file%s.fa' % short_fam_name)
+# if re-enabled, the block below needs: import alv, from Bio import AlignIO, import Bio.AlignIO, import rich, from rich_msa import RichAlignment
 '''
 # view file in consol
 msa = AlignIO.read('./msa/msa_file%s.fa' % short_fam_name, 'fasta')
@@ -1079,6 +1068,9 @@ def get_pdb_chain(uni, pdb_id, chain_id):
             os.remove(os.path.join(work_dir, item))
 
 def iphi_rcsb_alfa(uni_list, link_database):
+    # working folders used below: downloaded structures and foldseek results
+    os.makedirs(os.getcwd() + '/pdb_files', exist_ok=True)
+    os.makedirs('./m8', exist_ok=True)
     database = pd.read_csv(link_database)
     if type(uni_list) is str:
         uni_list = list(uni_list)

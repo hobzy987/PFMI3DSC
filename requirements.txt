@@ -1,0 +1,12 @@
+# Python packages imported by fun_file.py (no versions are pinned: the
+# repository does not record which versions were used).
+pandas
+biopython       # imported as "Bio"
+Levenshtein
+pcmap
+dash
+dash-bio        # imported as "dash_bio"
+
+# For the notebook getmutation_allstudies_cbioportal.ipynb only
+# (it also uses pandas, and google.colab, which Google Colab provides).
+bravado
